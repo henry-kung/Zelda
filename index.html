@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Legend of Zelda — Items & Characters</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+    :root {
+      --gold: #c9a227;
+      --gold-light: #f0d060;
+      --dark: #0a0e1a;
+      --dark-card: #111827;
+      --dark-border: #1e2d40;
+      --text: #e8dfc8;
+      --text-muted: #8a9ab0;
+      --green: #3d7a4e;
+      --green-light: #5aab6e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(180deg, #040810 0%, #0a1628 60%, var(--dark) 100%);
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,162,39,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .triforce {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 18px rgba(201,162,39,0.7));
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      color: var(--gold-light);
+      text-shadow: 0 0 30px rgba(201,162,39,0.5);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 28px 20px 0;
+    }
+
+    .tab-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      padding: 10px 32px;
+      border: 1px solid var(--dark-border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: var(--dark-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--gold-light); }
+
+    .tab-btn.active {
+      background: #0d1b2e;
+      color: var(--gold-light);
+      border-color: rgba(201,162,39,0.35);
+      border-bottom: 1px solid #0d1b2e;
+    }
+
+    .tab-underline {
+      height: 1px;
+      background: rgba(201,162,39,0.35);
+      margin: 0 0 0 0;
+    }
+
+    /* ── Search ── */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      padding: 24px 20px 10px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      max-width: 520px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      padding: 12px 18px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus { border-color: var(--gold); }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    /* ── Stats bar ── */
+    .stats {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 8px 20px 24px;
+    }
+
+    .stats span { color: var(--gold); font-weight: 700; }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,162,39,0.2);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #0d1b2e 0%, #162236 100%);
+      border-bottom: 1px solid var(--dark-border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-year {
+      background: var(--gold);
+      color: #0a0e1a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      line-height: 1.3;
+    }
+
+    .card-body {
+      padding: 16px 20px 20px;
+    }
+
+    .subsection-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      margin: 14px 0 6px;
+    }
+
+    .subsection-label:first-child { margin-top: 0; }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Characters tab: slightly different tag style */
+    .char-tag {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 5px;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .char-tag:hover {
+      background: rgba(90,171,110,0.15);
+      border-color: rgba(90,171,110,0.4);
+      color: #8fe0a8;
+    }
+
+    .item-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 5px;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .item-tag:hover {
+      background: rgba(201,162,39,0.12);
+      border-color: rgba(201,162,39,0.35);
+      color: var(--gold-light);
+    }
+
+    .item-tag.highlight, .char-tag.highlight {
+      background: rgba(201,162,39,0.2);
+      border-color: rgba(201,162,39,0.5);
+      color: var(--gold-light);
+    }
+
+    /* ── No results ── */
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 60px 20px;
+      grid-column: 1 / -1;
+      font-size: 1rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    @media (max-width: 480px) {
+      .grid { padding: 0 12px 40px; gap: 16px; }
+      .tab-btn { padding: 10px 20px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="triforce">🔺</div>
+  <h1>The Legend of Zelda</h1>
+  <p>ITEMS &amp; CHARACTERS FROM EVERY GAME</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="items">Items</button>
+  <button class="tab-btn" data-tab="characters">Characters</button>
+</div>
+<div class="tab-underline"></div>
+
+<div class="search-bar">
+  <input type="text" id="search" placeholder="Search…" autocomplete="off" />
+</div>
+<div class="stats" id="stats"></div>
+
+<div class="grid" id="grid"></div>
+<div class="no-results" id="no-results">Nothing matched your search.</div>
+
+<footer>The Legend of Zelda is a trademark of Nintendo.</footer>
+
+<script>
+// ─────────────────────────────────────────
+// ITEMS DATA
+// ─────────────────────────────────────────
+const ITEMS = [
+  {
+    title: "The Legend of Zelda", year: "1986",
+    items: [["Wooden Sword","White Sword","Magical Sword","Wooden Shield","Magical Shield","Bow",
+      "Arrow","Silver Arrow","Boomerang","Magical Boomerang","Bomb","Candle","Red Candle",
+      "Raft","Stepladder","Recorder (Flute)","Food","Blue Ring","Red Ring","Magical Key",
+      "Power Bracelet","Letter","Potion","2nd Potion","Map","Compass","Triforce Fragment"]]
+  },
+  {
+    title: "Zelda II: The Adventure of Link", year: "1987",
+    items: [["Candle","Handy Glove","Raft","Boots (Winged Boots)","Flute","Cross","Hammer",
+      "Magic Key","Life Container","Magic Container","Mirror","Trophy","Heart Container",
+      "Spell: Shield","Spell: Jump","Spell: Life","Spell: Fairy","Spell: Fire",
+      "Spell: Reflect","Spell: Spell","Spell: Thunder"]]
+  },
+  {
+    title: "A Link to the Past", year: "1991",
+    items: [["Fighter's Sword","Master Sword","Tempered Sword","Golden Sword","Fighter's Shield",
+      "Red Shield","Mirror Shield","Bow","Silver Arrows","Boomerang","Magical Boomerang",
+      "Hookshot","Bombs","Fire Rod","Ice Rod","Bombos Medallion","Ether Medallion",
+      "Quake Medallion","Lamp","Magic Hammer","Flute (Ocarina)","Bug-Catching Net",
+      "Book of Mudora","Bottle","Cane of Somaria","Cane of Byrna","Cape","Magic Mirror",
+      "Pegasus Boots","Power Glove","Titan's Mitt","Zora's Flippers","Moon Pearl",
+      "Shovel","Magic Powder"]]
+  },
+  {
+    title: "Link's Awakening", year: "1993",
+    items: [["Sword","Shield","Bow","Boomerang","Hookshot","Bombs","Magic Powder","Roc's Feather",
+      "Pegasus Boots","Power Bracelet","Ocarina","Shovel","Flippers","Magnifying Lens",
+      "Yoshi Doll","Ribbon","Dog Food","Bananas","Stick","Honeycomb","Pineapple",
+      "Hibiscus","Letter","Broom","Fishing Hook","Necklace","Scale","Tail Key"]]
+  },
+  {
+    title: "Ocarina of Time", year: "1998",
+    items: [["Kokiri's Sword","Master Sword","Biggoron's Sword","Deku Shield","Hylian Shield",
+      "Mirror Shield","Fairy Slingshot","Fairy Bow","Fire Arrows","Ice Arrows",
+      "Light Arrows","Hookshot","Longshot","Bombs","Bombchus","Boomerang",
+      "Ocarina of Time","Din's Fire","Farore's Wind","Nayru's Love","Lens of Truth",
+      "Megaton Hammer","Iron Boots","Hover Boots","Zora's Tunic","Goron Tunic",
+      "Kokiri's Emerald","Goron's Ruby","Zora's Sapphire","Bottle","Gerudo Membership Card",
+      "Claim Check","Scarecrow's Song"]]
+  },
+  {
+    title: "Majora's Mask", year: "2000",
+    items: [["Kokiri Sword","Razor Sword","Gilded Sword","Hero's Shield","Mirror Shield",
+      "Fairy Slingshot","Fairy Bow","Fire Arrows","Ice Arrows","Light Arrows",
+      "Hookshot","Bombs","Bombchus","Boomerang","Ocarina of Time","Lens of Truth",
+      "Bremen Mask","Bunny Hood","Captain's Hat","Couple's Mask","Don Gero's Mask",
+      "Garo's Mask","Giant's Mask","Gibdo Mask","Great Fairy's Mask","Kafei's Mask",
+      "Kamaro's Mask","Keaton Mask","Mask of Scents","Mask of Truth","Postman's Hat",
+      "Romani's Mask","Stone Mask","All-Night Mask","Blast Mask","Majora's Mask",
+      "Deku Mask","Goron Mask","Zora Mask"]]
+  },
+  {
+    title: "Oracle of Ages / Oracle of Seasons", year: "2001",
+    sections: [
+      { label: "Oracle of Ages", items: ["Wooden Sword","Noble Sword","Master Sword","Wooden Shield","Iron Shield",
+          "Mirror Shield","Seed Satchel","Ember Seeds","Scent Seeds","Pegasus Seeds",
+          "Gale Seeds","Mystery Seeds","Boomerang","Shovel","Bombs","Switch Hook",
+          "Long Hook","Harp of Ages","Fairy Powder","Mermaid's Suit","Roc's Feather","Roc's Cape"] },
+      { label: "Oracle of Seasons", items: ["Wooden Sword","Noble Sword","Master Sword","Wooden Shield","Iron Shield",
+          "Mirror Shield","Seed Satchel","Ember Seeds","Scent Seeds","Pegasus Seeds",
+          "Gale Seeds","Mystery Seeds","Boomerang","Shovel","Bombs","Rod of Seasons",
+          "Roc's Feather","Roc's Cape","Magnetic Gloves","Master's Plaque","Slingshot"] }
+    ]
+  },
+  {
+    title: "Four Swords", year: "2002",
+    items: [["Four Sword","Boomerang","Bombs","Arrows","Fire Rod","Ice Rod","Thunder Rod","Pegasus Boots"]]
+  },
+  {
+    title: "The Wind Waker", year: "2002",
+    items: [["Hero's Sword","Master Sword","Hero's Shield","Mirror Shield","Bait Bag","Bombs",
+      "Bow","Fire Arrows","Ice Arrows","Boomerang","Deku Leaf","Grappling Hook",
+      "Hookshot","Iron Boots","Skull Hammer","Picto Box","Deluxe Picto Box",
+      "Wind Waker (Baton)","Tingle Tuner","Telescope","Sail","Magic Armor","Hero's Charm",
+      "Cabana Deed","Ballad of Gales","Command Melody","Earth God's Lyric","Wind God's Aria"]]
+  },
+  {
+    title: "Four Swords Adventures", year: "2004",
+    items: [["Four Sword","Boomerang","Bombs","Bow & Arrows","Fire Rod","Ice Rod","Thunder Rod",
+      "Pegasus Boots","Roc's Feather","Magnetic Gloves"]]
+  },
+  {
+    title: "The Minish Cap", year: "2004",
+    items: [["Broken Sword","White Sword","Four Sword","Wooden Shield","Mirror Shield","Bombs",
+      "Bow & Arrows","Boomerang","Cane of Pacci","Gust Jar","Lantern","Mole Mitts",
+      "Ocarina","Remote Bombs","Roc's Cape","Flippers"]]
+  },
+  {
+    title: "Twilight Princess", year: "2006",
+    items: [["Ordon Sword","Master Sword","Wooden Shield","Ordon Shield","Hylian Shield",
+      "Bow","Bomb Arrows","Fire Arrows","Ice Arrows","Bombs","Water Bombs","Bomblings",
+      "Boomerang","Gale Boomerang","Clawshot","Double Clawshots","Ball and Chain",
+      "Spinner","Dominion Rod","Iron Boots","Hawkeye","Lantern","Slingshot",
+      "Horse Call","Shadow Crystal","Vessel of Light","Aurus's Memo","Invoice","Wooden Statue"]]
+  },
+  {
+    title: "Phantom Hourglass", year: "2007",
+    items: [["Phantom Sword","Bow","Bombs","Boomerang","Hookshot","Hammer","Grappling Hook",
+      "Shovel","Cannon","Phantom Hourglass","Spirit of Power","Spirit of Wisdom","Spirit of Courage"]]
+  },
+  {
+    title: "Spirit Tracks", year: "2009",
+    items: [["Recruit Sword","Lokomo Sword","Bow","Bombs","Boomerang","Whip","Sand Wand",
+      "Shovel","Hammer","Spirit Flute","Engineer's Clothes","Stamp Book"]]
+  },
+  {
+    title: "Skyward Sword", year: "2011",
+    items: [["Practice Sword","Goddess Sword","Goddess Long Sword","Goddess White Sword",
+      "Master Sword","True Master Sword","Wooden Shield","Iron Shield","Sacred Shield",
+      "Bow","Bombs","Clawshots","Gust Bellows","Whip","Bug Net","Big Bug Net",
+      "Slingshot","Beetle","Hook Beetle","Quick Beetle","Tough Beetle",
+      "Digging Mitts","Mogma Mitts","Water Dragon's Scale","Fireshield Earrings",
+      "Gratitude Crystals","Sailcloth","Bottles"]]
+  },
+  {
+    title: "A Link Between Worlds", year: "2013",
+    items: [["Sword","Shield","Bow","Bombs","Boomerang","Hookshot","Fire Rod","Ice Rod",
+      "Hammer","Sand Rod","Tornado Rod","Lamp","Net","Bottle","Ravio's Bracelet",
+      "Pegasus Boots","Power Glove","Titan's Mitt","Flippers","Charm"]]
+  },
+  {
+    title: "Tri Force Heroes", year: "2015",
+    sections: [
+      { label: "Items", items: ["Sword","Bow","Bombs","Gust Jar","Fire Gloves","Gripshot","Boomerang",
+          "Hammers","Water Rod","Tornado Rod","DoReMi Wand","Doppel Dolls"] },
+      { label: "Outfits", items: ["Bear Minimum","Big Bomb Outfit","Cheer Outfit","Cozy Parka","Dunewalker Duds",
+          "Energy Gear","Fierce Deity Armor","Goron Garb","Jack of Parts","Lady's Ensemble",
+          "Legendary Dress","Light Armor","Lucky Loungewear","Ninja Gi","Kokiri Clothes",
+          "Queen of Hearts","Robowear","Rupee Regalia","Serpent's Toga","Sword Master Suit",
+          "Timeless Tunic","Tingle Tights","Torrent Robe","Tri Suit","Zora Costume"] }
+    ]
+  },
+  {
+    title: "Breath of the Wild", year: "2017",
+    sections: [
+      { label: "Weapons", items: ["Traveler's Sword","Soldier's Broadsword","Knight's Broadsword","Royal Broadsword",
+          "Forest Dweller's Sword","Zora Sword","Feathered Edge","Eightfold Blade",
+          "Gerudo Scimitar","Moonlight Scimitar","Edge of Duality","Flameblade","Frostblade",
+          "Thunderblade","Lynel Sword","Master Sword","Boko Club","Bokoblin Spear",
+          "Lizalfos Boomerang","Moblin Club","Guardian Sword"] },
+      { label: "Bows", items: ["Traveler's Bow","Soldier's Bow","Knight's Bow","Royal Bow","Falcon Bow",
+          "Forest Dweller's Bow","Phrenic Bow","Ancient Bow","Great Eagle Bow","Twilight Bow"] },
+      { label: "Runes & Abilities", items: ["Magnesis","Stasis","Cryonis","Remote Bomb (Sphere)","Remote Bomb (Cube)",
+          "Camera","Revali's Gale","Daruk's Protection","Urbosa's Fury","Mipha's Grace"] },
+      { label: "Key Items", items: ["Sheikah Slate","Paraglider","Spirit Orbs","Divine Beast Map (x4)","Sealed Heirlooms"] },
+      { label: "Armor Sets", items: ["Champion's Tunic","Soldier's Armor","Ancient Armor","Barbarian Armor",
+          "Climbing Gear","Desert Voe Outfit","Flamebreaker Armor","Frostbite Armor",
+          "Rubber Armor","Snowquill Outfit","Stealth Set","Thunder Helm"] },
+      { label: "Materials", items: ["Amber","Opal","Topaz","Ruby","Sapphire","Diamond",
+          "Farosh's Horn","Dinraal's Scale","Naydra's Claw","Monster Parts"] }
+    ]
+  },
+  {
+    title: "Tears of the Kingdom", year: "2023",
+    sections: [
+      { label: "Abilities", items: ["Ultrahand","Fuse","Recall","Ascend","Autobuild"] },
+      { label: "Sage Abilities", items: ["Tulin's Gust","Yunobo's Charge","Sidon's Blessing","Riju's Lightning","Mineru's Construct"] },
+      { label: "Key Items", items: ["Purah Pad","Paraglider","Light Dragon's Horn","Light Dragon's Scale",
+          "Light Dragon's Fang","Light Dragon's Claw","Light Dragon's Spike"] },
+      { label: "Zonai Devices", items: ["Fan","Rocket","Flame Emitter","Frost Emitter","Shock Emitter","Mirror",
+          "Wing","Sled","Wheel","Hydrant","Cannon","Balloon","Portable Pot","Stake",
+          "Spring","Time Bomb","Cart","Big Wheel","Beam Emitter","Glider","Hover Stone","Zonai Capsule"] },
+      { label: "Key Materials", items: ["Zonaite","Large Zonaite","Crystallized Charges","Poes","Bubbul Gems",
+          "Sage's Will","Blessing of Light"] },
+      { label: "Armor Sets", items: ["Glide Armor","Froggy Armor","Depths Armor","Royal Guard Armor",
+          "Zonaite Armor","Barbarian Armor","Ancient Hero's Aspect"] }
+    ]
+  }
+];
+
+// ─────────────────────────────────────────
+// CHARACTERS DATA
+// ─────────────────────────────────────────
+const CHARACTERS = [
+  {
+    title: "The Legend of Zelda", year: "1986",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda","Old Man"] },
+      { label: "Villains", items: ["Ganon","Aquamentus","Dodongo","Manhandla","Gleeok","Digdogger","Gohma","Patra","Ganon (Final)"] },
+      { label: "NPCs", items: ["Merchant","Old Woman","Letter Bearer"] }
+    ]
+  },
+  {
+    title: "Zelda II: The Adventure of Link", year: "1987",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda","Impa","Bagu","Error","Ache","Mido","Ruto","Nabooru","Darunia","Maguneito"] },
+      { label: "Villains", items: ["Ganon","Dark Link","Thunderbird","Horsehead","Helmethead","Rebonack","Carock","Gooma","Barba"] }
+    ]
+  },
+  {
+    title: "A Link to the Past", year: "1991",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda","Sahasrahla","Uncle","King of Hyrule",
+          "Maiden of the Eastern Palace","Maiden of the Desert","Maiden of Hera's Tower",
+          "Maiden of Darkness","Maiden of Swamp","Maiden of the Ice Lake",
+          "Maiden of Misery Mire","Zora"] },
+      { label: "Villains", items: ["Ganon","Agahnim","Armos Knights","Lanmolas","Moldorm","Helmasaur King",
+          "Arrghus","Mothula","Blind the Thief","Kholdstare","Vitreous","Trinexx"] }
+    ]
+  },
+  {
+    title: "Link's Awakening", year: "1993",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Marin","Tarin","Owl","BowWow","Prince Richard",
+          "Madam MeowMeow","Crazy Tracy","Mr. Write","Papahl","Grandma Yahoo","Schule Donavitch",
+          "Christine","Mamu (Frog)","Ghost"] },
+      { label: "Villains", items: ["Nightmare","Moldorm","Genie","Slime Eyes","Angler Fish","Slime Eel",
+          "Facade","Evil Eagle","Hot Head","Shadow Nightmares"] }
+    ]
+  },
+  {
+    title: "Ocarina of Time", year: "1998",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda / Sheik","Navi","Great Deku Tree",
+          "Saria","Darunia","Princess Ruto","Nabooru","Impa","Rauru","Talon","Malon",
+          "Ingo","Mido","Biggoron","Carpenter Boss","Guru-Guru"] },
+      { label: "Villains", items: ["Ganondorf / Ganon","Queen Gohma","King Dodongo","Barinade",
+          "Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova","Koume","Kotake"] }
+    ]
+  },
+  {
+    title: "Majora's Mask", year: "2000",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Tatl","Tael","Skull Kid (redeemed)","Anju","Kafei",
+          "Romani","Cremia","Happy Mask Salesman","Darmani","Mikau","Pamela","Pamela's Father",
+          "Guru-Guru","Postman","Rosa Sisters","Gorman","Igos du Ikana","Flat","Sharp"] },
+      { label: "Villains", items: ["Skull Kid","Majora's Mask","Odolwa","Goht","Gyorg","Twinmold",
+          "Garo Master","Captain Keeta","Gomess","Igos du Ikana"] }
+    ]
+  },
+  {
+    title: "Oracle of Ages / Oracle of Seasons", year: "2001",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Nayru","Din","Impa","Maple","Moosh","Dimitri","Ricky",
+          "Zelda","Queen Ambi (reformed)","Maku Tree"] },
+      { label: "Villains", items: ["Veran","Onox","Twinrova","Ganon","Poe","General Onox",
+          "Plasmarine","Ramrock","Digdogger","Gleeok","Manhandla"] }
+    ]
+  },
+  {
+    title: "Four Swords", year: "2002",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link (x4)","Princess Zelda"] },
+      { label: "Villains", items: ["Vaati","Big Moldorm","Phantom Ganon"] }
+    ]
+  },
+  {
+    title: "The Wind Waker", year: "2002",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Tetra / Princess Zelda","King of Red Lions (Daphnes Nohansen Hyrule)",
+          "Aryll","Medli","Makar","Komali","Valoo","Jabun","Orca","Sturgeon","Tingle",
+          "Zunari","Lenzo","Hollo","Mila","Maggie","Ankle","Knuckle","Pompie","Vera",
+          "Anton","Linda","Joel","Zill","Zuko","Senza","Niko"] },
+      { label: "Villains", items: ["Ganondorf","Helmaroc King","Gohdan","Kalle Demos","Jalhalla",
+          "Molgera","Puppet Ganon","Phantom Ganon"] }
+    ]
+  },
+  {
+    title: "Four Swords Adventures", year: "2004",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link (x4)","Princess Zelda","Maidens","Kaepora Gaebora"] },
+      { label: "Villains", items: ["Vaati","Ganondorf","Shadow Links","Agahnim","Big Moldorm","Phantom Ganon"] }
+    ]
+  },
+  {
+    title: "The Minish Cap", year: "2004",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Ezlo","Princess Zelda","Gentari","Librari","Festari",
+          "Melari","Belari","Swiftblade","Gregal","Rem","Minister Potho","Brocco","Carlov",
+          "Stockwell","Talon","Malon"] },
+      { label: "Villains", items: ["Vaati","Deepwood Shade","Fraaz","Big Chu-Chu","Gyorg Pair",
+          "Mazaal","Big Octorok","Gleerok","Jalhalla"] }
+    ]
+  },
+  {
+    title: "Twilight Princess", year: "2006",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda","Midna","Ilia","Rusl","Colin","Epona",
+          "Renado","Auru","Ashei","Shad","Telma","Yeto","Yeta","Agitha","Malo","Coro","Talo",
+          "Beth","Luda","Barnes","Postman","Iza"] },
+      { label: "Villains", items: ["Ganondorf","Zant","Puppet Zelda","Morpheel","Stallord","Blizzeta",
+          "Fyrus","Armogohma","Argorok","Diababa","Death Sword","Phantom Zant"] }
+    ]
+  },
+  {
+    title: "Phantom Hourglass", year: "2007",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Tetra","Linebeck","Ciela","Oshus","Jolene",
+          "Freedle","Nyave","Eddo","Beedle","Astrid","Kayo"] },
+      { label: "Villains", items: ["Bellum","Phantom Bellum","Crayk","Diabolical Cubus Sisters",
+          "Dongorongo","Gleeok","Cyclok","Eox"] }
+    ]
+  },
+  {
+    title: "Spirit Tracks", year: "2009",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda (spirit)","Anjean","Byrne (redeemed)",
+          "Alfonzo","Russell","Steem","Carben","Rael","Embrose","Phonel","Beedle",
+          "Ferrus","Yogo","Papuchia Chief"] },
+      { label: "Villains", items: ["Malladus","Chancellor Cole","Byrne","Skeldritch","Stagnox",
+          "Phytops","Fraaz","Cragma","Byrne (boss)"] }
+    ]
+  },
+  {
+    title: "Skyward Sword", year: "2011",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Zelda","Fi","Groose","Gaepora","Pipit","Fledge",
+          "Karane","Cawlin","Strich","Owlan","Horwell","Henya","Kukiel","Luv","Bertie",
+          "Pumm","Kina","Gondo","Dodoh","Peatrice","Parrow","Orielle","Stritch",
+          "Levias","Impa"] },
+      { label: "Villains", items: ["Ghirahim","Demise","The Imprisoned","Scaldera","Moldarach",
+          "Koloktos","Tentalus","Bilocyte","Imprisoned (x3)","Ghirahim (final)"] }
+    ]
+  },
+  {
+    title: "A Link Between Worlds", year: "2013",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link","Princess Zelda","Ravio","Sahasrahla","Osfala",
+          "Gulley","Oren","Seres","Rosso","Irene","Impa","Seven Sages"] },
+      { label: "Villains", items: ["Yuga","Yuga-Ganon","Princess Hilda","Margomill","Yuga (boss)","Gemesaur King",
+          "Knucklemaster","Stalblind","Grinexx","Arrghus","Dharkstare","Zaganaga"] }
+    ]
+  },
+  {
+    title: "Tri Force Heroes", year: "2015",
+    sections: [
+      { label: "Heroes & Allies", items: ["Link (x3)","Princess Zelda","Madame Couture","Lady Maud (reformed)","Bushy"] },
+      { label: "Villains", items: ["Lady Maud","Margoma","Yuga","Grim Repoe","Arrghus","Moldorm",
+          "Desert Marble","Grinexx","Stalblind","Skullrobe","Blizzagia"] }
+    ]
+  },
+  {
+    title: "Breath of the Wild", year: "2017",
+    sections: [
+      { label: "Heroes & Champions", items: ["Link","Princess Zelda","Mipha","Revali","Daruk","Urbosa",
+          "King Rhoam Bosphoramus Hyrule"] },
+      { label: "Allies & NPCs", items: ["Impa","Purah","Robbie","Hestu","Kass","Beedle","Kilton",
+          "Bolson","Rhondson","Hudson","Grante","Pikango","Teba","Riju","Muzu","Sidon",
+          "Yunobo","Fugo","Blupee","Great Deku Tree"] },
+      { label: "Villains", items: ["Calamity Ganon","Dark Beast Ganon","Blight Ganon: Waterblight",
+          "Blight Ganon: Windblight","Blight Ganon: Fireblight","Blight Ganon: Thunderblight",
+          "Monk Maz Koshia","Lynel","Hinox","Talus"] }
+    ]
+  },
+  {
+    title: "Tears of the Kingdom", year: "2023",
+    sections: [
+      { label: "Heroes & Sages", items: ["Link","Princess Zelda","Tulin","Yunobo","Sidon","Riju","Mineru",
+          "Rauru (ancestor)","Sonia (ancestor)"] },
+      { label: "Allies & NPCs", items: ["Impa","Purah","Robbie","Hestu","Beedle","Kass (successor)","Hudson",
+          "Rhondson","Addison","Josha","Tauro","Penn","Teba","Harth","Kaneli",
+          "Great Deku Tree","Blupee","Gloom Hands (lore)"] },
+      { label: "Villains", items: ["Demon King Ganondorf","Phantom Ganon","Colgera","Marbled Gohma",
+          "Queen Gibdo","Mucktorok","Master Kohga","Gloom Hands","Phantom Ganon (dungeons)"] }
+    ]
+  }
+];
+
+// ─────────────────────────────────────────
+// RENDER ENGINE
+// ─────────────────────────────────────────
+let activeTab = 'items';
+
+function countEntries(dataset) {
+  let n = 0;
+  dataset.forEach(g => {
+    if (g.sections) g.sections.forEach(s => n += s.items.length);
+    else g.items.forEach(arr => n += arr.length);
+  });
+  return n;
+}
+
+const totalItems = countEntries(ITEMS);
+const totalChars = countEntries(CHARACTERS);
+
+function buildCard(game, query, tagClass) {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const header = document.createElement('div');
+  header.className = 'card-header';
+
+  const yearBadge = document.createElement('span');
+  yearBadge.className = 'card-year';
+  yearBadge.textContent = game.year || '';
+
+  const titleEl = document.createElement('span');
+  titleEl.className = 'card-title';
+  titleEl.textContent = game.title;
+
+  header.appendChild(yearBadge);
+  header.appendChild(titleEl);
+  card.appendChild(header);
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+
+  const sections = game.sections || [{ label: null, items: game.items[0] }];
+  let matchCount = 0;
+
+  sections.forEach(section => {
+    const ul = document.createElement('ul');
+    ul.className = 'item-list';
+
+    section.items.forEach(item => {
+      const matches = query && item.toLowerCase().includes(query);
+      if (query && !matches) return;
+      const li = document.createElement('li');
+      li.className = tagClass + (matches ? ' highlight' : '');
+      li.textContent = item;
+      ul.appendChild(li);
+      matchCount++;
+    });
+
+    if (ul.children.length > 0) {
+      if (section.label) {
+        const lbl = document.createElement('div');
+        lbl.className = 'subsection-label';
+        lbl.textContent = section.label;
+        body.appendChild(lbl);
+      }
+      body.appendChild(ul);
+    }
+  });
+
+  card.appendChild(body);
+  return { card, matchCount };
+}
+
+function render(query) {
+  const dataset = activeTab === 'items' ? ITEMS : CHARACTERS;
+  const tagClass = activeTab === 'items' ? 'item-tag' : 'char-tag';
+  const total = activeTab === 'items' ? totalItems : totalChars;
+  const noun = activeTab === 'items' ? 'item' : 'character';
+
+  grid.innerHTML = '';
+  let visibleCards = 0;
+  let visibleEntries = 0;
+
+  dataset.forEach(game => {
+    const { card, matchCount } = buildCard(game, query, tagClass);
+    const hasAny = card.querySelector('.' + tagClass);
+    if (!query || hasAny) {
+      grid.appendChild(card);
+      visibleCards++;
+      if (query) {
+        visibleEntries += matchCount;
+      } else {
+        if (game.sections) game.sections.forEach(s => visibleEntries += s.items.length);
+        else visibleEntries += game.items[0].length;
+      }
+    }
+  });
+
+  noResults.style.display = visibleCards === 0 ? 'block' : 'none';
+
+  if (query) {
+    statsEl.innerHTML = `<span>${visibleEntries}</span> ${noun}${visibleEntries !== 1 ? 's' : ''} matching "<span>${query}</span>" across <span>${visibleCards}</span> game${visibleCards !== 1 ? 's' : ''}`;
+  } else {
+    statsEl.innerHTML = `<span>${dataset.length}</span> games &nbsp;·&nbsp; <span>${total}</span> ${noun}s`;
+  }
+}
+
+// ─────────────────────────────────────────
+// TABS + SEARCH
+// ─────────────────────────────────────────
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('search');
+const statsEl = document.getElementById('stats');
+const noResults = document.getElementById('no-results');
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTab = btn.dataset.tab;
+    searchInput.value = '';
+    searchInput.placeholder = activeTab === 'items' ? 'Search items, abilities…' : 'Search characters…';
+    render('');
+  });
+});
+
+searchInput.addEventListener('input', () => {
+  render(searchInput.value.trim().toLowerCase());
+});
+
+render('');
+</script>
+</body>
+</html>
