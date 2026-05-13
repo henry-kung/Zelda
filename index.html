@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Legend of Zelda — Items & Characters</title>
+  <title>The Hyrule Archive</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
 
@@ -46,19 +46,44 @@
     }
 
     .triforce {
-      font-size: 3rem;
-      line-height: 1;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 0 18px rgba(201,162,39,0.7));
+      width: 52px;
+      height: 45px;
+      margin: 0 auto 16px;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(201,162,39,0.8));
     }
 
+    .triforce polygon {
+      fill: var(--gold);
+      transition: fill 0.45s ease;
+    }
+
+    /* Triforce tab: each piece shows its true color */
+    body[data-tab="triforce"] .triforce polygon:nth-child(1) { fill: var(--gold); }
+    body[data-tab="triforce"] .triforce polygon:nth-child(2) { fill: var(--green-light); }
+    body[data-tab="triforce"] .triforce polygon:nth-child(3) { fill: #93c5fd; }
+
     h1 {
-      font-family: 'Cinzel', serif;
       font-size: clamp(1.6rem, 5vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    #home-btn {
+      font-family: 'Cinzel', serif;
+      font-size: inherit;
       color: var(--gold-light);
       text-shadow: 0 0 30px rgba(201,162,39,0.5);
       letter-spacing: 0.05em;
-      margin-bottom: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    #home-btn:hover {
+      color: #fff8dc;
+      text-shadow: 0 0 40px rgba(201,162,39,0.8);
     }
 
     header p {
@@ -67,41 +92,124 @@
       letter-spacing: 0.08em;
     }
 
-    /* ── Tabs ── */
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 4px;
-      padding: 28px 20px 0;
+    /* ── Compact header in app view ── */
+    body[data-view="app"] header {
+      padding: 28px 20px 18px;
+      transition: padding 0.3s;
     }
 
-    .tab-btn {
+    body[data-view="app"] .triforce {
+      width: 32px;
+      height: 28px;
+      margin-bottom: 8px;
+    }
+
+    body[data-view="app"] h1 {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      margin-bottom: 4px;
+    }
+
+    body[data-view="app"] #header-subtitle {
+      font-size: 0.75rem;
+    }
+
+    /* ── Section bar ── */
+    .section-bar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-name {
       font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+    }
+
+    body[data-tab="items"]      .section-name { color: var(--gold-light); }
+    body[data-tab="characters"] .section-name { color: var(--green-light); }
+    body[data-tab="triforce"]   .section-name { color: #93c5fd; }
+
+    #section-back {
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
-      padding: 10px 32px;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    #section-back:hover { color: var(--text); }
+
+    /* ── Game filter ── */
+    .game-filter-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px 4px;
+      position: relative;
+    }
+
+    .game-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .game-filter::-webkit-scrollbar { display: none; }
+
+    .game-pill {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 5px 14px;
       border: 1px solid var(--dark-border);
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
+      border-radius: 20px;
       background: var(--dark-card);
       color: var(--text-muted);
       cursor: pointer;
-      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
     }
 
-    .tab-btn:hover { color: var(--gold-light); }
-
-    .tab-btn.active {
-      background: #0d1b2e;
+    .game-pill:hover {
       color: var(--gold-light);
-      border-color: rgba(201,162,39,0.35);
-      border-bottom: 1px solid #0d1b2e;
+      border-color: rgba(201,162,39,0.3);
     }
 
-    .tab-underline {
-      height: 1px;
-      background: rgba(201,162,39,0.35);
-      margin: 0 0 0 0;
+    .game-pill.active {
+      background: rgba(201,162,39,0.15);
+      border-color: rgba(201,162,39,0.5);
+      color: var(--gold-light);
+    }
+
+    body[data-tab="characters"] .game-pill:hover {
+      color: var(--green-light);
+      border-color: rgba(90,171,110,0.3);
+    }
+    body[data-tab="characters"] .game-pill.active {
+      background: rgba(90,171,110,0.12);
+      border-color: rgba(90,171,110,0.5);
+      color: var(--green-light);
+    }
+
+    body[data-tab="triforce"] .game-pill:hover {
+      color: #93c5fd;
+      border-color: rgba(96,165,250,0.3);
+    }
+    body[data-tab="triforce"] .game-pill.active {
+      background: rgba(96,165,250,0.1);
+      border-color: rgba(96,165,250,0.5);
+      color: #93c5fd;
     }
 
     /* ── Search ── */
@@ -111,22 +219,57 @@
       padding: 24px 20px 10px;
     }
 
-    .search-bar input {
+    .search-wrap {
+      position: relative;
       width: 100%;
       max-width: 520px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .search-bar input {
+      width: 100%;
       background: var(--dark-card);
       border: 1px solid var(--dark-border);
       border-radius: 8px;
       color: var(--text);
       font-family: 'Lato', sans-serif;
       font-size: 1rem;
-      padding: 12px 18px;
+      padding: 12px 42px 12px 40px;
       outline: none;
       transition: border-color 0.2s;
     }
 
     .search-bar input:focus { border-color: var(--gold); }
     .search-bar input::placeholder { color: var(--text-muted); }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 2px 4px;
+      display: none;
+      transition: color 0.15s;
+    }
+
+    .search-clear:hover { color: var(--text); }
 
     /* ── Stats bar ── */
     .stats {
@@ -139,6 +282,16 @@
 
     .stats span { color: var(--gold); font-weight: 700; }
 
+    /* ── Title-matched card ── */
+    .card--title-match .card-header {
+      background: linear-gradient(135deg, #14263d 0%, #1e3550 100%);
+      border-bottom-color: rgba(201,162,39,0.5);
+    }
+
+    .card--title-match .card-title {
+      color: var(--gold);
+    }
+
     /* ── Grid ── */
     .grid {
       display: grid;
@@ -149,6 +302,16 @@
       padding: 0 24px 60px;
     }
 
+    .grid.grid--single {
+      grid-template-columns: minmax(320px, 640px);
+      justify-content: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     /* ── Card ── */
     .card {
       background: var(--dark-card);
@@ -156,6 +319,7 @@
       border-radius: 12px;
       overflow: hidden;
       transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.18s ease both;
     }
 
     .card:hover {
@@ -189,6 +353,27 @@
       font-size: 0.95rem;
       color: var(--gold-light);
       line-height: 1.3;
+      flex: 1;
+    }
+
+    .card-console {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--dark-border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      align-self: center;
     }
 
     .card-body {
@@ -252,13 +437,76 @@
       color: var(--gold-light);
     }
 
+    /* ── Triforce tags ── */
+    .triforce-tag {
+      border-radius: 5px;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .triforce-tag.power {
+      background: rgba(201,162,39,0.1);
+      border-color: rgba(201,162,39,0.28);
+      color: #e8c84a;
+    }
+    .triforce-tag.power:hover {
+      background: rgba(201,162,39,0.22);
+      border-color: rgba(201,162,39,0.55);
+      color: var(--gold-light);
+    }
+
+    .triforce-tag.wisdom {
+      background: rgba(96,165,250,0.08);
+      border-color: rgba(96,165,250,0.22);
+      color: #93c5fd;
+    }
+    .triforce-tag.wisdom:hover {
+      background: rgba(96,165,250,0.18);
+      border-color: rgba(96,165,250,0.45);
+      color: #bfdbfe;
+    }
+
+    .triforce-tag.courage {
+      background: rgba(90,171,110,0.08);
+      border-color: rgba(90,171,110,0.22);
+      color: var(--green-light);
+    }
+    .triforce-tag.courage:hover {
+      background: rgba(90,171,110,0.18);
+      border-color: rgba(90,171,110,0.45);
+      color: #8fe0a8;
+    }
+
+    .triforce-tag.complete {
+      background: rgba(167,139,250,0.08);
+      border-color: rgba(167,139,250,0.25);
+      color: #c4b5fd;
+    }
+    .triforce-tag.complete:hover {
+      background: rgba(167,139,250,0.18);
+      border-color: rgba(167,139,250,0.5);
+      color: #ddd6fe;
+    }
+
+    .triforce-tag.highlight {
+      box-shadow: 0 0 0 1px currentColor;
+      opacity: 1;
+    }
+
+    /* Colored subsection labels for triforce */
+    .subsection-label[data-type="power"]    { color: var(--gold-light); }
+    .subsection-label[data-type="wisdom"]   { color: #93c5fd; }
+    .subsection-label[data-type="courage"]  { color: var(--green-light); }
+    .subsection-label[data-type="complete"] { color: #c4b5fd; }
+
     /* ── No results ── */
     .no-results {
       display: none;
       text-align: center;
       color: var(--text-muted);
       padding: 60px 20px;
-      grid-column: 1 / -1;
       font-size: 1rem;
     }
 
@@ -271,35 +519,232 @@
       border-top: 1px solid var(--dark-border);
     }
 
+    /* ── Homepage ── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    #homepage:not([hidden]) {
+      animation: fadeIn 0.22s ease both;
+    }
+
+    #homepage {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      text-align: center;
+    }
+
+    .home-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 0 40px rgba(201,162,39,0.4);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      animation: fadeUp 0.25s ease both;
+    }
+
+    .home-tagline {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      animation: fadeUp 0.25s ease 0.08s both;
+    }
+
+    .home-years {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 52px;
+      animation: fadeUp 0.25s ease 0.13s both;
+    }
+
+    .home-years em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .home-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .home-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-top-width: 3px;
+      border-radius: 12px;
+      padding: 32px 24px 28px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      animation: fadeUp 0.25s ease 0.18s both;
+    }
+
+    .home-card:nth-child(2) { animation-delay: 0.25s; }
+    .home-card:nth-child(3) { animation-delay: 0.32s; }
+
+    .home-card--items:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 0 24px rgba(201,162,39,0.12);
+      border-color: rgba(201,162,39,0.35);
+    }
+    .home-card--characters:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 0 24px rgba(90,171,110,0.12);
+      border-color: rgba(90,171,110,0.3);
+    }
+    .home-card--triforce:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 0 24px rgba(96,165,250,0.12);
+      border-color: rgba(96,165,250,0.3);
+    }
+
+    .home-card-section {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .home-card-num {
+      font-family: 'Cinzel', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .home-card-unit {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .home-card-desc {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      flex: 1;
+      margin-top: 20px;
+    }
+
+    .home-card-cta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      margin-top: 24px;
+      transition: transform 0.2s;
+    }
+
+    .home-card:hover .home-card-cta {
+      transform: translateX(5px);
+    }
+
+    .home-card--items  { border-top-color: var(--gold); }
+    .home-card--items .home-card-section,
+    .home-card--items .home-card-cta  { color: var(--gold); }
+    .home-card--items .home-card-num  { color: var(--gold-light); }
+
+    .home-card--characters { border-top-color: var(--green-light); }
+    .home-card--characters .home-card-section,
+    .home-card--characters .home-card-cta  { color: var(--green-light); }
+    .home-card--characters .home-card-num  { color: var(--green-light); }
+
+    .home-card--triforce { border-top-color: #93c5fd; }
+    .home-card--triforce .home-card-section,
+    .home-card--triforce .home-card-cta  { color: #93c5fd; }
+    .home-card--triforce .home-card-num  { color: #93c5fd; }
+
+    @media (max-width: 640px) {
+      .home-cards { grid-template-columns: 1fr; }
+      .home-card-num { font-size: 2.5rem; }
+    }
+
     @media (max-width: 480px) {
       .grid { padding: 0 12px 40px; gap: 16px; }
-      .tab-btn { padding: 10px 20px; font-size: 0.8rem; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="triforce">🔺</div>
-  <h1>The Legend of Zelda</h1>
-  <p>ITEMS &amp; CHARACTERS FROM EVERY GAME</p>
+  <svg class="triforce" viewBox="0 0 60 52" aria-hidden="true">
+    <polygon points="30,0 15,26 45,26"/>
+    <polygon points="0,52 30,52 15,26"/>
+    <polygon points="30,52 60,52 45,26"/>
+  </svg>
+  <h1><button id="home-btn">The Legend of Zelda</button></h1>
+  <p id="header-subtitle">ITEMS · CHARACTERS · TRIFORCE</p>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" data-tab="items">Items</button>
-  <button class="tab-btn" data-tab="characters">Characters</button>
+<div id="homepage">
+  <h2 class="home-title">The Hyrule Archive</h2>
+  <p class="home-tagline">A COMPLETE REFERENCE ACROSS EVERY GAME</p>
+  <p class="home-years"><em>1986</em> · · · <em>2023</em></p>
+  <div class="home-cards">
+    <button class="home-card home-card--items" data-enter="items">
+      <div class="home-card-section">Items</div>
+      <div class="home-card-num" id="home-num-items">—</div>
+      <div class="home-card-unit">items</div>
+      <p class="home-card-desc">Every weapon, tool, and key item — from the Wooden Sword to Zonai Devices — across all 19 games.</p>
+      <div class="home-card-cta">Explore →</div>
+    </button>
+    <button class="home-card home-card--characters" data-enter="characters">
+      <div class="home-card-section">Characters</div>
+      <div class="home-card-num" id="home-num-characters">—</div>
+      <div class="home-card-unit">characters</div>
+      <p class="home-card-desc">Heroes, villains, sages, and allies — the full cast from every entry in the series.</p>
+      <div class="home-card-cta">Explore →</div>
+    </button>
+    <button class="home-card home-card--triforce" data-enter="triforce">
+      <div class="home-card-section">Triforce</div>
+      <div class="home-card-num" id="home-num-triforce">—</div>
+      <div class="home-card-unit">games</div>
+      <p class="home-card-desc">Track who holds Power, Wisdom, and Courage across nine pivotal entries in the series.</p>
+      <div class="home-card-cta">Explore →</div>
+    </button>
+  </div>
 </div>
-<div class="tab-underline"></div>
 
-<div class="search-bar">
-  <input type="text" id="search" placeholder="Search…" autocomplete="off" />
+<div id="app" hidden>
+  <div class="section-bar">
+    <span class="section-name" id="section-name">Items</span>
+    <button id="section-back">← The Hyrule Archive</button>
+  </div>
+  <div class="game-filter-wrap">
+    <div class="game-filter" id="game-filter">
+      <button class="game-pill active" data-game="all">All Games</button>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <circle cx="6.5" cy="6.5" r="5"/>
+      <line x1="10.5" y1="10.5" x2="14" y2="14"/>
+    </svg>
+    <input type="text" id="search" placeholder="Search items, abilities…" autocomplete="off" />
+      <button class="search-clear" id="search-clear" aria-label="Clear search">×</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="no-results" id="no-results">Nothing matched your search.</div>
+
+  <footer>The Legend of Zelda is a trademark of Nintendo.</footer>
 </div>
-<div class="stats" id="stats"></div>
-
-<div class="grid" id="grid"></div>
-<div class="no-results" id="no-results">Nothing matched your search.</div>
-
-<footer>The Legend of Zelda is a trademark of Nintendo.</footer>
 
 <script>
 // ─────────────────────────────────────────
@@ -666,9 +1111,113 @@ const CHARACTERS = [
 ];
 
 // ─────────────────────────────────────────
+// TRIFORCE DATA
+// ─────────────────────────────────────────
+const TRIFORCE = [
+  {
+    title: "The Legend of Zelda", year: "1986",
+    sections: [
+      { label: "Triforce of Power", type: "power",   items: ["Ganon","Hidden in Death Mountain","Goal of Ganon's conquest"] },
+      { label: "Triforce of Wisdom", type: "wisdom",  items: ["Princess Zelda","Shattered into 8 Fragments","Scattered across 8 Dungeons","Reassembled by Link"] },
+    ]
+  },
+  {
+    title: "Zelda II: The Adventure of Link", year: "1987",
+    sections: [
+      { label: "Triforce of Courage", type: "courage", items: ["Link (quest goal)","Great Palace","Awakens the sleeping Zelda","Completes the full Triforce"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Link (carried over)"] },
+      { label: "Triforce of Power",   type: "power",   items: ["Ganon's followers seek it","Would revive Ganon if obtained"] },
+    ]
+  },
+  {
+    title: "A Link to the Past", year: "1991",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Ganon / Agahnim","Corrupted the Sacred Realm into the Dark World","Grants the bearer's wish"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Princess Zelda","Seven Sages seal the Sacred Realm"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Claimed after defeating Ganon","Full Triforce used to restore Hyrule"] },
+    ]
+  },
+  {
+    title: "Ocarina of Time", year: "1998",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Ganondorf","Seized from the Sacred Realm","Marked on his left hand","Kept him alive in the Sacred Realm"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Princess Zelda / Sheik","Awakened as a Sage","Marked on her left hand"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Marked on his left hand","Manifested after the 7-year sleep"] },
+    ]
+  },
+  {
+    title: "Oracle of Ages / Oracle of Seasons", year: "2001",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Twinrova's linked plot","Ganon partially resurrected"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Nayru (Oracle of Ages)","Zelda (linked ending)"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Guides him to Hyrule (linked ending)"] },
+    ]
+  },
+  {
+    title: "The Wind Waker", year: "2002",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Ganondorf","Survived the Great Flood","Grants his wish to reach the surface world"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Tetra / Princess Zelda","Hidden by King of Hyrule","Revealed when Tetra touches the Triforce of Courage"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Shattered into 8 Shards","Scattered across the Great Sea","Reassembled at Ganon's Tower"] },
+    ]
+  },
+  {
+    title: "Twilight Princess", year: "2006",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Ganondorf","Kept him alive after Sages' execution","Gives him godlike resilience"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Princess Zelda","Surrenders to Zant to save her people"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Manifests on his hand","Guides him toward Ganondorf"] },
+    ]
+  },
+  {
+    title: "Skyward Sword", year: "2011",
+    sections: [
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Three Sacred Flames trials","Farore's Flame","Din's Flame","Nayru's Flame"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Zelda","Imprisoned in Sealed Grounds","Her soul bound as a Sage"] },
+      { label: "Triforce of Power",   type: "power",   items: ["Demise (origin of evil)","Dormant in Skyloft","Future Ganondorf's destiny"] },
+      { label: "Complete Triforce",   type: "complete", items: ["Link's wish erases Demise","Origin of the eternal cycle of evil","Stored in Hylia's Realm after use"] },
+    ]
+  },
+  {
+    title: "A Link Between Worlds", year: "2013",
+    sections: [
+      { label: "Triforce of Power",   type: "power",   items: ["Yuga-Ganon","Stolen from Hyrule's Sacred Realm","Lorule's own Triforce destroyed long ago"] },
+      { label: "Triforce of Wisdom",  type: "wisdom",  items: ["Princess Zelda (Hyrule)","Princess Hilda schemes to steal it for Lorule"] },
+      { label: "Triforce of Courage", type: "courage", items: ["Link","Used with Triforce of Wisdom to grant Lorule a new Triforce"] },
+    ]
+  },
+];
+
+// ─────────────────────────────────────────
+// CONSOLE MAP
+// ─────────────────────────────────────────
+const CONSOLES = {
+  "The Legend of Zelda":                "NES",
+  "Zelda II: The Adventure of Link":    "NES",
+  "A Link to the Past":                 "SNES",
+  "Link's Awakening":                   "GB",
+  "Ocarina of Time":                    "N64",
+  "Majora's Mask":                      "N64",
+  "Oracle of Ages / Oracle of Seasons": "GBC",
+  "Four Swords":                        "GBA",
+  "The Wind Waker":                     "GCN",
+  "Four Swords Adventures":             "GCN",
+  "The Minish Cap":                     "GBA",
+  "Twilight Princess":                  "Wii",
+  "Phantom Hourglass":                  "DS",
+  "Spirit Tracks":                      "DS",
+  "Skyward Sword":                      "Wii",
+  "A Link Between Worlds":              "3DS",
+  "Tri Force Heroes":                   "3DS",
+  "Breath of the Wild":                 "Switch",
+  "Tears of the Kingdom":               "Switch",
+};
+
+// ─────────────────────────────────────────
 // RENDER ENGINE
 // ─────────────────────────────────────────
 let activeTab = 'items';
+let activeGame = 'all';
 
 function countEntries(dataset) {
   let n = 0;
@@ -679,12 +1228,19 @@ function countEntries(dataset) {
   return n;
 }
 
-const totalItems = countEntries(ITEMS);
-const totalChars = countEntries(CHARACTERS);
+const totalItems     = countEntries(ITEMS);
+const totalChars     = countEntries(CHARACTERS);
+const totalTriforce  = countEntries(TRIFORCE);
 
-function buildCard(game, query, tagClass) {
+function gameTotal(game) {
+  if (game.sections) return game.sections.reduce((n, s) => n + s.items.length, 0);
+  return game.items[0].length;
+}
+
+function buildCard(game, query, tagClass, titleMatch, cardIndex) {
   const card = document.createElement('div');
-  card.className = 'card';
+  card.className = 'card' + (titleMatch ? ' card--title-match' : '');
+  card.style.animationDelay = `${cardIndex * 25}ms`;
 
   const header = document.createElement('div');
   header.className = 'card-header';
@@ -697,8 +1253,22 @@ function buildCard(game, query, tagClass) {
   titleEl.className = 'card-title';
   titleEl.textContent = game.title;
 
+  const countEl = document.createElement('span');
+  countEl.className = 'card-count';
+  countEl.textContent = gameTotal(game);
+
   header.appendChild(yearBadge);
+
+  const consoleName = CONSOLES[game.title];
+  if (consoleName) {
+    const consoleBadge = document.createElement('span');
+    consoleBadge.className = 'card-console';
+    consoleBadge.textContent = consoleName;
+    header.appendChild(consoleBadge);
+  }
+
   header.appendChild(titleEl);
+  header.appendChild(countEl);
   card.appendChild(header);
 
   const body = document.createElement('div');
@@ -711,11 +1281,13 @@ function buildCard(game, query, tagClass) {
     const ul = document.createElement('ul');
     ul.className = 'item-list';
 
+    const effectiveClass = section.type ? `triforce-tag ${section.type}` : tagClass;
+
     section.items.forEach(item => {
-      const matches = query && item.toLowerCase().includes(query);
-      if (query && !matches) return;
+      const matches = !titleMatch && query && item.toLowerCase().includes(query);
+      if (!titleMatch && query && !matches) return;
       const li = document.createElement('li');
-      li.className = tagClass + (matches ? ' highlight' : '');
+      li.className = effectiveClass + (matches ? ' highlight' : '');
       li.textContent = item;
       ul.appendChild(li);
       matchCount++;
@@ -725,6 +1297,7 @@ function buildCard(game, query, tagClass) {
       if (section.label) {
         const lbl = document.createElement('div');
         lbl.className = 'subsection-label';
+        if (section.type) lbl.dataset.type = section.type;
         lbl.textContent = section.label;
         body.appendChild(lbl);
       }
@@ -737,18 +1310,20 @@ function buildCard(game, query, tagClass) {
 }
 
 function render(query) {
-  const dataset = activeTab === 'items' ? ITEMS : CHARACTERS;
-  const tagClass = activeTab === 'items' ? 'item-tag' : 'char-tag';
-  const total = activeTab === 'items' ? totalItems : totalChars;
-  const noun = activeTab === 'items' ? 'item' : 'character';
+  const fullDataset = activeTab === 'items' ? ITEMS : activeTab === 'characters' ? CHARACTERS : TRIFORCE;
+  const dataset = activeGame === 'all' ? fullDataset : fullDataset.filter(g => g.title === activeGame);
+  const tagClass = activeTab === 'items' ? 'item-tag' : activeTab === 'characters' ? 'char-tag' : 'triforce-tag';
+  const total = activeTab === 'items' ? totalItems : activeTab === 'characters' ? totalChars : totalTriforce;
+  const noun = activeTab === 'items' ? 'item' : activeTab === 'characters' ? 'character' : 'entry';
 
   grid.innerHTML = '';
   let visibleCards = 0;
   let visibleEntries = 0;
 
   dataset.forEach(game => {
-    const { card, matchCount } = buildCard(game, query, tagClass);
-    const hasAny = card.querySelector('.' + tagClass);
+    const titleMatch = activeGame === 'all' && query && game.title.toLowerCase().includes(query);
+    const { card, matchCount } = buildCard(game, query, tagClass, titleMatch, visibleCards);
+    const hasAny = titleMatch || card.querySelector('.' + tagClass);
     if (!query || hasAny) {
       grid.appendChild(card);
       visibleCards++;
@@ -761,12 +1336,20 @@ function render(query) {
     }
   });
 
+  grid.classList.toggle('grid--single', visibleCards === 1);
+
+  noResults.textContent = (activeTab === 'triforce' && activeGame !== 'all' && !query)
+    ? 'The Triforce does not appear in this game.'
+    : 'Nothing matched your search.';
   noResults.style.display = visibleCards === 0 ? 'block' : 'none';
 
   if (query) {
-    statsEl.innerHTML = `<span>${visibleEntries}</span> ${noun}${visibleEntries !== 1 ? 's' : ''} matching "<span>${query}</span>" across <span>${visibleCards}</span> game${visibleCards !== 1 ? 's' : ''}`;
+    statsEl.innerHTML = `<span>${visibleEntries}</span> ${noun}${visibleEntries !== 1 ? 's' : ''} matching "<span>${query}</span>"` +
+      (activeGame === 'all' ? ` across <span>${visibleCards}</span> game${visibleCards !== 1 ? 's' : ''}` : '');
+  } else if (activeGame === 'all') {
+    statsEl.innerHTML = `<span>${fullDataset.length}</span> games &nbsp;·&nbsp; <span>${total}</span> ${noun}s`;
   } else {
-    statsEl.innerHTML = `<span>${dataset.length}</span> games &nbsp;·&nbsp; <span>${total}</span> ${noun}s`;
+    statsEl.innerHTML = `<span>${visibleEntries}</span> ${noun}s`;
   }
 }
 
@@ -775,25 +1358,150 @@ function render(query) {
 // ─────────────────────────────────────────
 const grid = document.getElementById('grid');
 const searchInput = document.getElementById('search');
+const searchClear = document.getElementById('search-clear');
 const statsEl = document.getElementById('stats');
 const noResults = document.getElementById('no-results');
+const gameFilterEl = document.getElementById('game-filter');
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeTab = btn.dataset.tab;
-    searchInput.value = '';
-    searchInput.placeholder = activeTab === 'items' ? 'Search items, abilities…' : 'Search characters…';
-    render('');
-  });
+// Build game pills from ITEMS (same game list as CHARACTERS)
+ITEMS.forEach(game => {
+  const btn = document.createElement('button');
+  btn.className = 'game-pill';
+  btn.dataset.game = game.title;
+  btn.textContent = `${game.title} '${game.year.slice(2)}`;
+  gameFilterEl.appendChild(btn);
 });
 
-searchInput.addEventListener('input', () => {
+function setGameFilter(title, scrollPill = true) {
+  activeGame = title;
+  document.querySelectorAll('.game-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.game === title);
+  });
+  if (scrollPill) {
+    const active = gameFilterEl.querySelector('.game-pill.active');
+    if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+}
+
+gameFilterEl.addEventListener('click', e => {
+  const pill = e.target.closest('.game-pill');
+  if (!pill) return;
+  setGameFilter(pill.dataset.game);
   render(searchInput.value.trim().toLowerCase());
 });
 
-render('');
+const SUBTITLES = {
+  home:       'ITEMS · CHARACTERS · TRIFORCE',
+  items:      'ITEMS FROM EVERY GAME',
+  characters: 'CHARACTERS FROM EVERY GAME',
+  triforce:   'THE TRIFORCE ACROSS EVERY GAME',
+};
+
+const PLACEHOLDERS = {
+  items:      'Search items, abilities…',
+  characters: 'Search characters…',
+  triforce:   'Search holders, locations…',
+};
+
+const subtitleEl   = document.getElementById('header-subtitle');
+const homepageEl   = document.getElementById('homepage');
+const appEl        = document.getElementById('app');
+
+const sectionNameEl = document.getElementById('section-name');
+const sectionBackEl = document.getElementById('section-back');
+
+const SECTION_LABELS = { items: 'Items', characters: 'Characters', triforce: 'Triforce' };
+
+function showHomepage() {
+  homepageEl.hidden = false;
+  appEl.hidden = true;
+  subtitleEl.textContent = SUBTITLES.home;
+  document.title = 'The Hyrule Archive';
+  document.body.dataset.tab = 'home';
+  document.body.dataset.view = 'home';
+  activeGame = 'all';
+  document.querySelectorAll('.game-pill').forEach(p => p.classList.toggle('active', p.dataset.game === 'all'));
+  searchInput.value = '';
+  searchClear.style.display = 'none';
+}
+
+function showApp(tab) {
+  homepageEl.hidden = true;
+  appEl.hidden = false;
+  document.body.dataset.view = 'app';
+  activateTab(tab);
+}
+
+function activateTab(tab) {
+  activeTab = tab;
+  searchInput.placeholder = PLACEHOLDERS[tab];
+  subtitleEl.textContent = SUBTITLES[tab];
+  document.title = `The Legend of Zelda — ${tab.charAt(0).toUpperCase() + tab.slice(1)}`;
+  document.body.dataset.tab = tab;
+  sectionNameEl.textContent = SECTION_LABELS[tab];
+  setSearch('');
+}
+
+sectionBackEl.addEventListener('click', showHomepage);
+
+function setSearch(value) {
+  searchInput.value = value;
+  searchClear.style.display = value ? 'block' : 'none';
+  render(value.trim().toLowerCase());
+}
+
+searchInput.addEventListener('input', () => {
+  searchClear.style.display = searchInput.value ? 'block' : 'none';
+  render(searchInput.value.trim().toLowerCase());
+});
+
+searchClear.addEventListener('click', () => {
+  setSearch('');
+  searchInput.focus();
+});
+
+document.addEventListener('keydown', e => {
+  const inSearch = document.activeElement === searchInput;
+
+  if (e.key === '/' && !inSearch) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+
+  if (e.key === 'Escape' && inSearch) {
+    setSearch('');
+    searchInput.blur();
+  }
+
+  if (!inSearch && (e.key === '1' || e.key === '2' || e.key === '3')) {
+    activateTab(['items', 'characters', 'triforce'][+e.key - 1]);
+  }
+
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !inSearch) {
+    const pills = [...document.querySelectorAll('.game-pill')];
+    const cur = pills.findIndex(p => p.dataset.game === activeGame);
+    const next = e.key === 'ArrowRight'
+      ? Math.min(cur + 1, pills.length - 1)
+      : Math.max(cur - 1, 0);
+    if (next !== cur) {
+      setGameFilter(pills[next].dataset.game);
+      render(searchInput.value.trim().toLowerCase());
+    }
+  }
+});
+
+document.getElementById('home-btn').addEventListener('click', showHomepage);
+
+document.querySelectorAll('.home-card[data-enter]').forEach(card => {
+  card.addEventListener('click', () => showApp(card.dataset.enter));
+});
+
+// Populate homepage counts
+document.getElementById('home-num-items').textContent      = totalItems;
+document.getElementById('home-num-characters').textContent = totalChars;
+document.getElementById('home-num-triforce').textContent   = TRIFORCE.length;
+
+showHomepage();
 </script>
 </body>
 </html>
